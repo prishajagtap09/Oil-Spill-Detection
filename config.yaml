@@ -1,0 +1,13 @@
+project_name: OilSpillDetection
+seed: 42
+device: cuda
+img_size: 512
+batch_size: 8
+num_workers: 0
+learning_rate: 0.0001
+num_epochs: 2
+model:
+type: unet
+backbone: resnet34
+threshold: 0.2
+save_dir: models/checkpoints

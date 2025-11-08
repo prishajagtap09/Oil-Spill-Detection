@@ -1,0 +1,8 @@
+__pycache__/
+*.pyc
+venv/
+.env
+models/checkpoints/
+out_overlay.png
+*.pth
+.DS_Store
