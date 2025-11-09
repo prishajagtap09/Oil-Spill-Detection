@@ -3,6 +3,7 @@ import streamlit as st
 import tempfile
 import subprocess
 import os
+import sys
 
 st.title('Oil Spill Detection Demo')
 st.write('Upload an image and a trained model (.pth) to run detection')
@@ -20,7 +21,7 @@ if st.button('Run'):
         model_tmp.write(uploaded_model.read())
         img_tmp.flush(); model_tmp.flush()
         # call inference script
-        cmd = ['python', 'src/inference.py', img_tmp.name, model_tmp.name]
+        cmd = [sys.executable, 'src/inference.py', img_tmp.name.replace('\\','/'), model_tmp.name.replace('\\','/')]
         try:
             subprocess.run(cmd, check=True)
             if os.path.exists('out_overlay.png'):
